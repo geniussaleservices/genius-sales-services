@@ -105,10 +105,13 @@ export default function HomePage() {
                   <div className={`flex flex-1 flex-col items-start p-8 text-white ${panel}`}>
                     <p className="text-xs font-bold uppercase tracking-wider text-white/70">Service</p>
                     <h3 className="mt-3 text-2xl font-medium">{service.title}</h3>
-                    <p className="mt-3 flex-1 leading-relaxed text-white/85">{service.description}</p>
-                    <Link href="/contact" className="mt-6 rounded-full bg-white px-6 py-3 text-sm font-bold text-navy transition hover:opacity-90">
-                      Ask about this →
-                    </Link>
+                    <p className="mt-3 leading-relaxed text-white/85">{service.description}</p>
+                    <details className="group mt-6 w-full">
+                      <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-navy transition hover:opacity-90 [&::-webkit-details-marker]:hidden">
+                        Info <ChevronDown aria-hidden className="h-4 w-4 transition group-open:rotate-180" />
+                      </summary>
+                      <p className="mt-4 leading-relaxed text-white/90">{service.info}</p>
+                    </details>
                   </div>
                 </article>
               );

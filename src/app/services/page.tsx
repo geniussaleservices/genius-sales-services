@@ -29,6 +29,12 @@ export default function ServicesPage() {
           >
             <h2 className="text-lg font-semibold text-ink">{service.title}</h2>
             <p className="mt-2 text-sm text-muted">{service.description}</p>
+            <details className="mt-4">
+              <summary className="inline-block cursor-pointer list-none rounded-full bg-navy px-5 py-2 text-sm font-bold text-white [&::-webkit-details-marker]:hidden">
+                Info
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-ink">{service.info}</p>
+            </details>
           </div>
         ))}
       </div>

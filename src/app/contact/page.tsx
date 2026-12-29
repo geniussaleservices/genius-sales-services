@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin } from "lucide-react";
-import { Eyebrow } from "@/components/site/Eyebrow";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
-import { EnquiryForm } from "@/components/site/EnquiryForm";
 
 export const metadata: Metadata = {
   title: `Contact | ${site.name}`,
@@ -11,52 +9,37 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-      <div className="flex flex-col items-center text-center">
-        <Eyebrow>Contact</Eyebrow>
-        <h1 className="mt-4 text-3xl font-bold text-navy sm:text-4xl">
-          Get In Touch
-        </h1>
-        <p className="mt-4 max-w-xl text-base text-muted">
-          Whether you need security cover for a site or you're interested in
-          working with us, contact us by email or phone and we'll get back to
-          you.
+      <div className="rounded-2xl border border-border bg-neutral-50 p-8 text-center sm:p-12">
+        <h1 className="text-3xl font-bold text-navy sm:text-4xl">Ask for a quote</h1>
+        <p className="mt-4 text-muted">
+          Email us, message us on WhatsApp or ring us. Tell us the site location and the cover you need.
         </p>
-      </div>
-
-      <EnquiryForm />
-
-      <div className="mt-12 grid gap-6 sm:grid-cols-2">
-        <a
-          href={`tel:${site.phone.replace(/\s+/g, "")}`}
-          className="flex items-center gap-4 rounded-xl border border-border bg-white p-6 shadow-sm transition hover:border-red/40"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-red/10">
-            <Phone className="h-5 w-5 text-red" />
-          </span>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-              Phone
-            </p>
-            <p className="text-base font-semibold text-ink">
-              {site.phoneDisplay}
-            </p>
-          </div>
-        </a>
-
-        <a
-          href={`mailto:${site.email}`}
-          className="flex items-center gap-4 rounded-xl border border-border bg-white p-6 shadow-sm transition hover:border-red/40"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-red/10">
-            <Mail className="h-5 w-5 text-red" />
-          </span>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-              Email
-            </p>
-            <p className="text-base font-semibold text-ink">{site.email}</p>
-          </div>
-        </a>
+        <div className="mt-8 flex flex-col justify-center gap-3 font-bold sm:flex-row">
+          <a
+            href={`mailto:${site.email}?subject=${encodeURIComponent("Quote request")}`}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-navy px-7 py-4 text-white transition hover:opacity-90"
+          >
+            <Mail aria-hidden className="h-5 w-5" /> Email us
+          </a>
+          <a
+            href={`https://wa.me/${site.whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0f7a41] px-7 py-4 text-white transition hover:opacity-90"
+          >
+            <MessageCircle aria-hidden className="h-5 w-5" /> WhatsApp us
+          </a>
+          <a
+            href={`tel:${site.phone.replace(/\s+/g, "")}`}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-red px-7 py-4 text-white transition hover:opacity-90"
+          >
+            <Phone aria-hidden className="h-5 w-5" /> Ring us
+          </a>
+        </div>
+        <p className="mt-6 text-sm text-muted">
+          <span className="block">{site.phoneDisplay}</span>
+          <span className="block break-all">{site.email}</span>
+        </p>
       </div>
 
       <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted">
