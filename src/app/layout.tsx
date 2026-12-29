@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: site.name,
+  title: `${site.name} | Security Guards Coventry`,
   description: site.description,
 };
 

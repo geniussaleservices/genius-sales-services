@@ -15,7 +15,7 @@ export default function ServicesPage() {
           Our Security Services
         </h1>
         <p className="mt-4 max-w-2xl text-base text-muted">
-          Every officer we provide is SIA licensed and fully insured.
+          Every officer we provide is SIA licensed.
           Pricing is tailored to each site, so get in touch and we'll
           provide a quote based on exactly what you need.
         </p>

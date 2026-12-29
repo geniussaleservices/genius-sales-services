@@ -13,9 +13,10 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link href="/" className="flex items-center gap-3">
-          <Logo />
-          <span className="text-lg font-bold tracking-tight text-navy">
-            {site.name}
+          <Logo className="h-12 w-12 sm:h-14 sm:w-14" />
+          <span className="flex flex-col leading-tight">
+            <span className="text-lg font-extrabold tracking-wide text-navy">GENIUS</span>
+            <span className="text-[11px] font-bold tracking-wider text-red">SALES &amp; SERVICES UK</span>
           </span>
         </Link>
 
@@ -33,7 +34,7 @@ export function Header() {
 
         <a
           href={`tel:${site.phone.replace(/\s+/g, "")}`}
-          className="inline-flex items-center rounded-full bg-red px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+          className="inline-flex items-center rounded-lg bg-red px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
         >
           Call Us
         </a>
