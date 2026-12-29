@@ -26,6 +26,8 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/" className="text-white/80 hover:text-white">Home</Link></li>
             <li><Link href="/services" className="text-white/80 hover:text-white">Services</Link></li>
+            <li><Link href="/about" className="text-white/80 hover:text-white">About &amp; FAQ</Link></li>
+            <li><Link href="/privacy" className="text-white/80 hover:text-white">Privacy</Link></li>
             <li><Link href="/contact" className="text-white/80 hover:text-white">Contact</Link></li>
           </ul>
         </div>
@@ -55,8 +57,11 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/50">
-        © {currentYear} {site.name}. All rights reserved.
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">
+        <p className="mx-auto max-w-3xl px-4">
+          {site.legalName}, registered in {site.registeredIn}.
+        </p>
+        <p className="mt-2">© {currentYear} {site.name}. All rights reserved.</p>
       </div>
     </footer>
   );

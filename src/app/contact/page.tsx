@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import { site } from "@/lib/site";
+import { EnquiryForm } from "@/components/site/EnquiryForm";
 
 export const metadata: Metadata = {
   title: `Contact | ${site.name}`,
@@ -21,6 +22,8 @@ export default function ContactPage() {
           you.
         </p>
       </div>
+
+      <EnquiryForm />
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2">
         <a
@@ -60,10 +63,6 @@ export default function ContactPage() {
         <MapPin className="h-4 w-4 text-red" />
         {site.addressLine}
       </div>
-
-      <p className="mt-12 text-center text-sm font-medium text-navy">
-        Interested in working with us? Get in touch by email or phone.
-      </p>
     </section>
   );
 }
