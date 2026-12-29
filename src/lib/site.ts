@@ -8,6 +8,8 @@ export const site = {
   email: "info@geniussaleservices.co.uk",
   addressLine: "Coventry, United Kingdom",
   whatsappNumber: "447466343638",
+  instagram: "https://www.instagram.com/geniussale_services/",
+  linkedin: "https://www.linkedin.com/company/geniussales-services/",
   legalName: "GENIUS SALES & SERVICES LTD",
   registeredIn: "England and Wales",
 };

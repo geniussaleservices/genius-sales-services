@@ -54,6 +54,16 @@ export function Footer() {
               {site.addressLine}
             </li>
           </ul>
+          <div className="mt-5 flex gap-3 text-sm font-bold">
+            {[
+              { label: "Instagram", href: site.instagram },
+              { label: "LinkedIn", href: site.linkedin },
+            ].map((social) => (
+              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/30 px-4 py-2 text-white/85 transition hover:bg-white/10 hover:text-white">
+                {social.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
